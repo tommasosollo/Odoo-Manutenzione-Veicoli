@@ -38,7 +38,7 @@ class Workorder(models.Model):
     ricambi_usati_ids = fields.One2many(
         "workorder.ricambio",
         "workorder_id",
-        string="Ricambi Usati"
+        string="Ricambi Usati",
     )
 
     ore_lavorate = fields.Integer(string="Ore Lavorate")
@@ -155,6 +155,19 @@ class Workorder(models.Model):
             'res_id': self.fattura_id.id,
             'target': 'current',
         }
+
+    @api.onchange("tipo_intervento_ids")
+    def _onchange_tipo_intervento_ids(self):
+        for record in self:
+            prodotti = record.tipo_intervento_ids.mapped("ricambi_ids")
+
+            record.ricambi_usati_ids = None
+
+            for prodotto in prodotti:
+                record.ricambi_usati_ids += self.env["workorder.ricambio"].new({
+                    "product_id": prodotto,
+                    "quantita": record.tipo_intervento_ids.quantita,
+                })
 
 
 class WorkorderRicambio(models.Model):

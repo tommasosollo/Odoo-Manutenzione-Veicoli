@@ -1,7 +1,7 @@
 from odoo import models, fields, api
 
 
-class Workorder(models.Model):
+class WorkorderType(models.Model):
     _name = "vehicle.workorder.type"
     _description = "Workorder Types Model"
 
@@ -9,7 +9,13 @@ class Workorder(models.Model):
 
     ricambi_ids = fields.Many2many(
         comodel_name='product.product',
-        string='Ricambi collegati',
+        string='Prodotti collegati',
         required=True
     )
+
+    quantita = fields.Integer("Quantita utilizzata", default=1)
+
+    
+
+
     

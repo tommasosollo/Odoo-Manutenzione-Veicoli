@@ -45,7 +45,8 @@
                             type="object"
                             string="Mostra Fattura"
                             class="oe_stat_button"
-                            icon="fa-file-text-o"/>
+                            icon="fa-file-text-o"
+                            invisible="stato != 'fatturato'"/>
                     </div>
 
                     <group>

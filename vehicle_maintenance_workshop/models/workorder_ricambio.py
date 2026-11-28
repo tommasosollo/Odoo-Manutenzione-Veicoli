@@ -15,7 +15,7 @@ class WorkorderRicambio(models.Model):
         string="Prezzo di Vendita",
         store=False,
         readonly=False,
-        compute="_compute_initial_prezzo"
+        compute="_compute_prezzo"
     )
 
     costo = fields.Float(
@@ -37,10 +37,12 @@ class WorkorderRicambio(models.Model):
         store=False,
     )
 
+    last_good_price = fields.Float(default=0)
+
     @api.depends("costo", "quantita")
     def _compute_subtotal(self):
         for rec in self:
-            rec.subtotal = rec.costo * rec.quantita
+            rec.subtotal = rec.prezzo * rec.quantita
 
 
     @api.depends('product_id.quantita_totale', 'quantita', 'product_id.quantita_utilizzata_ids')
@@ -64,8 +66,13 @@ class WorkorderRicambio(models.Model):
             if rec.quantita < 0:
                 raise ValidationError("La quantità non può essere negativa!")
 
-    @api.depends('product_id.lst_price')
-    def _compute_initial_prezzo(self):
+    @api.depends('product_id', 'workorder_id')
+    def _compute_prezzo(self):
         for rec in self:
-            rec.prezzo = rec.product_id.lst_price
+            if rec.product_id and rec.workorder_id.stato == 'bozza':
+                rec.prezzo = rec.product_id.lst_price
+                rec.last_good_price = rec.prezzo
+            else: 
+                rec.prezzo = rec.last_good_price
+
     

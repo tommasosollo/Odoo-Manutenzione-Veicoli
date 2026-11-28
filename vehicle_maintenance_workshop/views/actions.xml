@@ -2,7 +2,7 @@
 <odoo>
     <data>
 
-        <!-- Azione Interventi -->
+        <!-- Apertura dell'elenco degli interventi dal menu principale. -->
         <record id="action_intervention" model="ir.actions.act_window">
             <field name="name">Interventi</field>
             <field name="res_model">vehicle.workorder</field>

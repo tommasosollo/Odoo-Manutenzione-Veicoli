@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Sequenza utilizzata per assegnare un numero leggibile a ogni nuovo intervento. -->
     <record id="seq_workorder" model="ir.sequence">
         <field name="name">Workorder Reference</field>   
         <field name="code">vehicle.workorder</field>

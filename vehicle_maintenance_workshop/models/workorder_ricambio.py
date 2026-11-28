@@ -3,6 +3,7 @@ from odoo.exceptions import ValidationError, UserError
 
 
 class WorkorderRicambio(models.Model):
+    # Rappresenta una riga di ricambio usato in un intervento.
     _name = "vehicle.workorder.ricambio"
     _description = "Ricambi Usati in Workorder"
 
@@ -41,12 +42,14 @@ class WorkorderRicambio(models.Model):
 
     @api.depends("costo", "quantita")
     def _compute_subtotal(self):
+        # Calcola il valore della riga moltiplicando prezzo unitario e quantità.
         for rec in self:
             rec.subtotal = rec.prezzo * rec.quantita
 
 
     @api.depends('product_id.quantita_totale', 'quantita', 'product_id.quantita_utilizzata_ids')
     def _compute_quantita_rimasta(self):
+        # Esclude la riga corrente dal totale già utilizzato per mostrare la disponibilità residua.
         for rec in self:
             used = sum(i.quantita for i in rec.product_id.quantita_utilizzata_ids if i != rec)
             rec.quantita_rimasta = rec.product_id.quantita_totale - used - rec.quantita
@@ -56,7 +59,7 @@ class WorkorderRicambio(models.Model):
     @api.constrains('quantita')
     def _check_quantita(self):
         for rec in self:
-            # compute remaining quantity dynamically
+            # Verifica la disponibilità dinamica escludendo la quantità della stessa riga in modifica.
             used = sum(i.quantita for i in rec.product_id.quantita_utilizzata_ids if i != rec)
             remaining = rec.product_id.quantita_totale - used
             if rec.quantita > remaining:

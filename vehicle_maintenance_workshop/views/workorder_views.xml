@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Vista tabella: presenta il riferimento, il veicolo, lo stato e i dati principali dell'intervento. -->
     <record id="view_workorder_list" model="ir.ui.view">
         <field name="name">vehicle.workorder.list</field>
         <field name="model">vehicle.workorder</field>
@@ -17,6 +18,7 @@
         </field>
     </record>
 
+    <!-- Vista scheda: gestisce il ciclo di vita e consente di inserire ricambi, ore e fattura. -->
     <record id="view_workorder_form" model="ir.ui.view">
         <field name="name">vehicle.workorder.form</field>
         <field name="model">vehicle.workorder</field>

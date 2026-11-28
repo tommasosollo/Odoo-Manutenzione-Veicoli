@@ -2,6 +2,7 @@ from odoo import models, fields, api
 
 
 class WorkorderTypeProduct(models.Model):
+    # Collega una tipologia di intervento a un prodotto e alla quantità standard da utilizzare.
     _name = "vehicle.workorder.type.product"
     _description = "Workorder Types x Products Model"
 

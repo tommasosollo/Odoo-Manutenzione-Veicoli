@@ -2,10 +2,12 @@ from odoo import models, fields, api
 from datetime import timedelta, datetime
 
 class Vehicle(models.Model):
+    # Modello principale dei veicoli gestiti dall'officina.
 
     _name = "vehicle.vehicle"
     _description = "Vehicle Model"
 
+    # Dati identificativi e anagrafici del veicolo.
     targa = fields.Char(string="Targa", required=True)
 
     marca = fields.Char(string="Marca", required=True)
@@ -34,6 +36,7 @@ class Vehicle(models.Model):
 
     @api.onchange("data_ultima_revisione")
     def _compute_prox_revisione(self):
+        # Ricalcola la revisione proposta un anno dopo l'ultima revisione registrata.
         if self.data_ultima_revisione:
             retval = self.data_ultima_revisione + timedelta(days=365)
         else:
@@ -45,7 +48,7 @@ class Vehicle(models.Model):
                                       store=True
                                       )
     
-    # Contatori per smart buttons
+    # Contatori mostrati nei pulsanti statistici della scheda veicolo.
     num_interventi = fields.Integer(
         string=" Interventi",
         compute="_compute_intervention_count"
@@ -57,12 +60,14 @@ class Vehicle(models.Model):
 
     @api.depends()
     def _compute_intervention_count(self):
+        # Conta gli interventi associati alla scheda del veicolo.
         for rec in self:
             if(not rec.targa): rec.num_interventi = 0
             else: rec.num_interventi = self.env["vehicle.workorder"].search_count([("vehicle_id", "=", rec.id)])
 
     @api.depends()
     def _compute_invoice_count(self):
+        # Conta soltanto le fatture cliente collegate agli interventi del veicolo.
         for rec in self:
             workorders = self.env["vehicle.workorder"].search([
                 ("vehicle_id", "=", rec.id)
@@ -78,6 +83,7 @@ class Vehicle(models.Model):
     ]
 
     def action_invoice(self):
+        # Apre l'elenco delle fatture cliente generate per questo veicolo.
         self.ensure_one()
 
         workorders = self.env["vehicle.workorder"].search([
@@ -99,7 +105,7 @@ class Vehicle(models.Model):
         }
     
 
-    # Metodi generali
+    # Dati mostrati come nome descrittivo nelle selezioni e nei collegamenti.
 
     def _compute_display_name(self):
         for rec in self:

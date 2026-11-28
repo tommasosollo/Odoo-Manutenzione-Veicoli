@@ -1,3 +1,4 @@
+# Registro i modelli nell'ordine necessario ai collegamenti tra veicoli, interventi e prodotti.
 from . import vehicle
 from . import workorder
 from . import workorder_type

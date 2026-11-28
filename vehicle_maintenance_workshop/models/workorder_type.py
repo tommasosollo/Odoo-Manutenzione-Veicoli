@@ -2,6 +2,7 @@ from odoo import models, fields, api
 
 
 class WorkorderType(models.Model):
+    # Raggruppa i ricambi normalmente associati a una categoria di intervento.
     _name = "vehicle.workorder.type"
     _description = "Workorder Types Model"
 

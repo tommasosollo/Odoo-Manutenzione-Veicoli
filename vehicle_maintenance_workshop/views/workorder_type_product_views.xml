@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Vista tabella delle righe che collegano tipologie di intervento e prodotti. -->
     <record id="view_workorder_type_product_list" model="ir.ui.view">
         <field name="name">vehicle.workorder.type.product.list</field>
         <field name="model">vehicle.workorder.type.product</field>

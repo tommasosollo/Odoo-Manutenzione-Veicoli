@@ -1,7 +1,8 @@
 from odoo import models, fields, api
 
 class ProductProduct(models.Model):
-    _inherit = "product.product"  # eredita il modello esistente
+    # Estende i prodotti standard con il controllo delle quantità utilizzate dall'officina.
+    _inherit = "product.product"
 
     
     quantita_totale = fields.Integer(string="Quantita Totale", default = 0)
@@ -16,5 +17,6 @@ class ProductProduct(models.Model):
 
     @api.depends("quantita_utilizzata_ids.quantita")
     def _compute_quantita_rimasta(self):
+        # La giacenza disponibile è data dal totale iniziale meno tutte le quantità riservate negli interventi.
         for rec in self:
             rec.quantita_rimasta = rec.quantita_totale - sum(i.quantita for i in rec.quantita_utilizzata_ids)

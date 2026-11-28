@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Menu Root Vehicle Maintenance Workshop (VMW) -->
+    <!-- Radice del menu VMW; contiene i moduli operativi dell'officina. -->
     <menuitem id="menu_vmw_root" name="VMW" sequence="1" />
 
     <!-- Menu Veicoli -->

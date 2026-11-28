@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-
+    <!-- Estende la scheda prodotto con i dati di magazzino usati dalla manutenzione officina. -->
     <record id="custom_product_form_view" model="ir.ui.view">
         <field name="name">Custom Product Form</field>
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
 
-            <!-- Aggiunta delle informazioni personalizzate -->
+            <!-- Inserisce nella scheda prodotto i dati personalizzati del modulo officina. -->
             <xpath expr="//sheet/notebook" position="inside">
 
                 <page string="Informazioni Officina">

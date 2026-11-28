@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Vista tabella delle categorie di intervento e dei relativi ricambi predefiniti. -->
     <record id="view_workorder_type_list" model="ir.ui.view">
         <field name="name">vehicle.workorder.type.list</field>
         <field name="model">vehicle.workorder.type</field>
@@ -12,6 +13,7 @@
         </field>
     </record>
 
+    <!-- Vista scheda: permette di configurare il nome e i prodotti associati alla tipologia. -->
     <record id="view_workorder_type_form" model="ir.ui.view">
         <field name="name">vehicle.workorder.type.form</field>
         <field name="model">vehicle.workorder.type</field>

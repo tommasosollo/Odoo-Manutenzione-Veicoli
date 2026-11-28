@@ -3,7 +3,7 @@
 
     <data noupdate="0">
 
-
+        <!-- Categoria e privilegi comuni ai ruoli dell'officina. -->
         <record id="module_category_workshop" model="ir.module.category">
             <field name="name">Workshop Manutenzione Veicoli</field>
             <field name="sequence">1</field>

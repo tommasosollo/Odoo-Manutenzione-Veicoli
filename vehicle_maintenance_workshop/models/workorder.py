@@ -118,7 +118,7 @@ class Workorder(models.Model):
                 line_vals = (0, 0, {
                     'product_id': r.product_id.id,
                     'quantity': r.quantita,
-                    'price_unit': r.costo,
+                    'price_unit': r.prezzo,
                     'name': r.product_id.name,
                 })
                 invoice_vals['invoice_line_ids'].append(line_vals)

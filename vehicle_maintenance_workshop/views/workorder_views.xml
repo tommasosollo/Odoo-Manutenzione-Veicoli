@@ -67,6 +67,7 @@
                                     <field name="product_id" />
                                     <field name="quantita" />
                                     <field name="quantita_rimasta" />
+                                    <field name="prezzo" />
                                     <field name="costo" />
                                     <field name="subtotal" />
                                 </list>

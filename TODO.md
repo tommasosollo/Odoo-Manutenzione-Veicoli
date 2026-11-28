@@ -18,10 +18,10 @@ Il progetto deve dimostrare:
 - [x] **Correggere il calcolo del costo totale dell'intervento.**  
   Assicurarsi che il totale venga aggiornato quando cambiano le ore lavorate, i ricambi utilizzati, le quantità o i relativi costi.
 
-- [ ] **Rivedere la gestione dei costi dei ricambi.**  
+- [x] **Rivedere la gestione dei costi dei ricambi.**  
   Ogni riga di ricambio deve conservare il costo unitario applicato al momento dell'intervento, senza modificare involontariamente il costo del prodotto nel catalogo.
 
-- [ ] **Distinguere costo e prezzo di vendita.**  
+- [x] **Distinguere costo e prezzo di vendita.**  
   Separare il costo sostenuto dall'officina per un prodotto dal prezzo applicato al cliente in fattura.
 
 - [ ] **Rivedere la gestione delle quantità dei ricambi.**  

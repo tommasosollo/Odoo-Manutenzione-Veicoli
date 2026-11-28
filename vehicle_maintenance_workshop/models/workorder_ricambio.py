@@ -1,3 +1,6 @@
+from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError, UserError
+
 
 class WorkorderRicambio(models.Model):
     _name = "workorder.ricambio"
@@ -7,11 +10,18 @@ class WorkorderRicambio(models.Model):
     product_id = fields.Many2one("product.product", string="Prodotto", required=True)
     quantita = fields.Integer(string="Quantità", default=1)
 
+    prezzo = fields.Float(
+        string="Prezzo di Vendita",
+        store=False,
+        readonly=False,
+        compute="_compute_initial_prezzo"
+    )
+
     costo = fields.Float(
         string="Costo Unitario",
         related="product_id.standard_price",
-        store=True,
-        readonly=False 
+        store=False,
+        readonly=True 
     )
 
     subtotal = fields.Float(
@@ -20,17 +30,17 @@ class WorkorderRicambio(models.Model):
         store=True
     )
 
+    quantita_rimasta = fields.Integer(
+        string="Quantità Rimasta",
+        compute="_compute_quantita_rimasta",
+        store=False,
+    )
+
     @api.depends("costo", "quantita")
     def _compute_subtotal(self):
         for rec in self:
             rec.subtotal = rec.costo * rec.quantita
 
-    
-    quantita_rimasta = fields.Integer(
-        string="Quantità Rimasta",
-        compute="_compute_quantita_rimasta",
-        store=False
-    )
 
     @api.depends('product_id.quantita_totale', 'quantita', 'product_id.quantita_utilizzata_ids')
     def _compute_quantita_rimasta(self):
@@ -53,4 +63,8 @@ class WorkorderRicambio(models.Model):
             if rec.quantita < 0:
                 raise ValidationError("La quantità non può essere negativa!")
 
+    @api.depends('product_id.lst_price')
+    def _compute_initial_prezzo(self):
+        for rec in self:
+            rec.prezzo = rec.product_id.lst_price
     

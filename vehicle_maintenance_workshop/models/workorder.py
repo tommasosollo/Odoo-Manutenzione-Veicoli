@@ -57,9 +57,10 @@ class Workorder(models.Model):
     )
 
     @api.depends("ricambi_usati_ids.subtotal")
+    @api.onchange("ricambi_usati_ids", "ore_lavorate")
     def _compute_costo_totale(self):
         for rec in self:
-            rec.costo_totale = sum(line.subtotal for line in rec.ricambi_usati_ids) + rec.ore_lavorate * 20 # estrarre costo manodopera
+            rec.costo_totale = sum(line.subtotal for line in rec.ricambi_usati_ids) + rec.ore_lavorate * self.env['product.product'].search([('name', '=', 'Ore Lavoro')], limit=1).standard_price
 
     # Metodi generali
 

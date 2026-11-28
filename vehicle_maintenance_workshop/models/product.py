@@ -9,7 +9,7 @@ class ProductProduct(models.Model):
     quantita_rimasta = fields.Integer(string="Quantità Rimasta", compute="_compute_quantita_rimasta", store=False)
 
     quantita_utilizzata_ids = fields.One2many(
-        "workorder.ricambio",
+        "vehicle.workorder.ricambio",
         "product_id",
         string="Quantita Utilizzata"
     )

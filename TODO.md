@@ -30,14 +30,14 @@ Il progetto deve dimostrare:
 - [x] **Correggere il calcolo della prossima manutenzione.**  
   Assicurarsi che la data venga aggiornata quando cambiano la data dell'ultima manutenzione o gli altri dati da cui dipende.
 
-- [ ] **Verificare tutte le dipendenze dei campi calcolati.**  
+- [x] **Verificare tutte le dipendenze dei campi calcolati.**  
   Evitare che i valori visualizzati diventino obsoleti dopo la modifica dei dati collegati.
 
 ---
 
 # 2. Gestione dei ricambi e del magazzino
 
-- [ ] **Migliorare l'associazione tra tipologie di intervento e ricambi.**  
+- [x] **Migliorare l'associazione tra tipologie di intervento e ricambi.**  
   Ogni tipologia di intervento deve poter indicare quali prodotti sono necessari e in quale quantità.
 
 - [ ] **Gestire automaticamente i ricambi suggeriti.**  

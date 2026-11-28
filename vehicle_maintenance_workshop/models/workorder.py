@@ -36,7 +36,7 @@ class Workorder(models.Model):
     )
 
     ricambi_usati_ids = fields.One2many(
-        "workorder.ricambio",
+        "vehicle.workorder.ricambio",
         "workorder_id",
         string="Ricambi Usati",
     )
@@ -165,7 +165,7 @@ class Workorder(models.Model):
             record.ricambi_usati_ids = None
 
             for prodotto in prodotti:
-                record.ricambi_usati_ids += self.env["workorder.ricambio"].new({
-                    "product_id": prodotto,
-                    "quantita": record.tipo_intervento_ids.quantita,
+                record.ricambi_usati_ids += self.env["vehicle.workorder.ricambio"].new({
+                    "product_id": prodotto.product_id,
+                    "quantita": prodotto.quantita,
                 })

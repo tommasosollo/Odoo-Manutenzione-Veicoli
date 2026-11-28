@@ -7,13 +7,12 @@ class WorkorderType(models.Model):
 
     name = fields.Char(string="Nome")
 
-    ricambi_ids = fields.Many2many(
-        comodel_name='product.product',
+    ricambi_ids = fields.One2many(
+        'vehicle.workorder.type.product',
+        "workorder_id",
         string='Prodotti collegati',
         required=True
     )
-
-    quantita = fields.Integer("Quantita utilizzata", default=1)
 
     
 

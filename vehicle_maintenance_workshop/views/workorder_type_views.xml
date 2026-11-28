@@ -5,11 +5,41 @@
         <field name="name">vehicle.workorder.type.list</field>
         <field name="model">vehicle.workorder.type</field>
         <field name="arch" type="xml">
-            <list string="Tipologie di Interventi" editable="bottom">
+            <list string="Tipologie di Interventi">
                 <field name="name"/>
                 <field name="ricambi_ids" widget="many2many_tags"/>
-                <field name="quantita"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_workorder_type_form" model="ir.ui.view">
+        <field name="name">vehicle.workorder.type.form</field>
+        <field name="model">vehicle.workorder.type</field>
+        <field name="arch" type="xml">
+            <form string="Tipologia Interventi">
+
+                <sheet>
+
+                    <group>
+                        <field name="name" />
+                    </group>
+                    <notebook>
+                        <page name="ricambi_ids" string="Ricambi Usati">
+                            <field name="ricambi_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="quantita" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <!-- <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div> -->
+            </form>
         </field>
     </record>
 

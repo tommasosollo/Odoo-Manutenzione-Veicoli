@@ -17,6 +17,7 @@
         "views/workorder_views.xml",
         "views/workorder_type_views.xml",
         "views/product_views.xml",
+        "views/workorder_type_product_views.xml",
         "data/sequence.xml",
         "views/menu.xml",
     ],

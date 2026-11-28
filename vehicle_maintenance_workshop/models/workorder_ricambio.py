@@ -3,7 +3,7 @@ from odoo.exceptions import ValidationError, UserError
 
 
 class WorkorderRicambio(models.Model):
-    _name = "workorder.ricambio"
+    _name = "vehicle.workorder.ricambio"
     _description = "Ricambi Usati in Workorder"
 
     workorder_id = fields.Many2one("vehicle.workorder", required=True, ondelete="cascade", string="Intervento")

@@ -24,10 +24,10 @@ Il progetto deve dimostrare:
 - [x] **Distinguere costo e prezzo di vendita.**  
   Separare il costo sostenuto dall'officina per un prodotto dal prezzo applicato al cliente in fattura.
 
-- [ ] **Rivedere la gestione delle quantità dei ricambi.**  
+- [x] **Rivedere la gestione delle quantità dei ricambi.**  
   Consentire quantità decimali per prodotti come olio, liquidi e materiali di consumo, utilizzando le unità di misura appropriate.
 
-- [ ] **Correggere il calcolo della prossima manutenzione.**  
+- [x] **Correggere il calcolo della prossima manutenzione.**  
   Assicurarsi che la data venga aggiornata quando cambiano la data dell'ultima manutenzione o gli altri dati da cui dipende.
 
 - [ ] **Verificare tutte le dipendenze dei campi calcolati.**  

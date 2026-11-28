@@ -32,6 +32,7 @@ class Vehicle(models.Model):
                                         default = False,
                                         store = True)
 
+    @api.onchange("data_ultima_revisione")
     def _compute_prox_revisione(self):
         if self.data_ultima_revisione:
             retval = self.data_ultima_revisione + timedelta(days=365)

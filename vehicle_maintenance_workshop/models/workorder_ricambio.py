@@ -8,7 +8,8 @@ class WorkorderRicambio(models.Model):
 
     workorder_id = fields.Many2one("vehicle.workorder", required=True, ondelete="cascade", string="Intervento")
     product_id = fields.Many2one("product.product", string="Prodotto", required=True)
-    quantita = fields.Integer(string="Quantità", default=1)
+
+    quantita = fields.Float(string="Quantità", default=1)
 
     prezzo = fields.Float(
         string="Prezzo di Vendita",

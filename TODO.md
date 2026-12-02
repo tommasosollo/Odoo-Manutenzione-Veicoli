@@ -40,7 +40,7 @@ Il progetto deve dimostrare:
 - [x] **Migliorare l'associazione tra tipologie di intervento e ricambi.**  
   Ogni tipologia di intervento deve poter indicare quali prodotti sono necessari e in quale quantità.
 
-- [ ] **Gestire automaticamente i ricambi suggeriti.**  
+- [x] **Gestire automaticamente i ricambi suggeriti.**  
   Quando vengono selezionate una o più tipologie di intervento, aggiungere alle righe dei ricambi quelli previsti, evitando duplicati e preservando le modifiche già effettuate dall'utente.
 
 - [ ] **Verificare la disponibilità dei prodotti.**  

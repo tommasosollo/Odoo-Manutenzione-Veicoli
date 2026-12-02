@@ -38,7 +38,10 @@ class WorkorderRicambio(models.Model):
         store=False,
     )
 
+    
     last_good_price = fields.Float(default=0)
+
+    is_added_by_user = fields.Boolean(default=True)
 
     @api.depends("costo", "quantita")
     def _compute_subtotal(self):

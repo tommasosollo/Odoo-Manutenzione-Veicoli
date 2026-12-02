@@ -72,6 +72,7 @@
                                     <field name="prezzo" />
                                     <field name="costo" />
                                     <field name="subtotal" />
+                                    <field name="is_added_by_user" optional="hide"/>
                                 </list>
                             </field>
                             <group>

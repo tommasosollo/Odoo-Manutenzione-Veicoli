@@ -1,4 +1,4 @@
-from odoo import models, fields, api, _
+from odoo import models, fields, api, _, Command
 from odoo.exceptions import ValidationError, UserError
 
 
@@ -165,16 +165,51 @@ class Workorder(models.Model):
             'target': 'current',
         }
 
+
     @api.onchange("tipo_intervento_ids")
     def _onchange_tipo_intervento_ids(self):
-        # Ricostruisce automaticamente l'elenco dei ricambi secondo le tipologie selezionate.
         for record in self:
-            prodotti = record.tipo_intervento_ids.mapped("ricambi_ids")
 
-            record.ricambi_usati_ids = None
+            # 1. Conserva i ricambi aggiunti manualmente dall'utente
+            ricambi_manuali = [
+                {
+                    "product_id": ricambio.product_id.id,
+                    "quantita": ricambio.quantita,
+                    "is_added_by_user": True,
+                }
+                for ricambio in record.ricambi_usati_ids
+                if ricambio.is_added_by_user
+            ]
 
-            for prodotto in prodotti:
-                record.ricambi_usati_ids += self.env["vehicle.workorder.ricambio"].new({
-                    "product_id": prodotto.product_id,
-                    "quantita": prodotto.quantita,
-                })
+            # 2. Dizionario per raggruppare i ricambi automatici per prodotto
+            ricambi_automatici = {}
+
+            # 3. Legge tutti i ricambi delle tipologie selezionate
+            for intervento in record.tipo_intervento_ids:
+                for ricambio in intervento.ricambi_ids:
+
+                    product_id = ricambio.product_id.id
+
+                    if product_id in ricambi_automatici:
+                        ricambi_automatici[product_id]["quantita"] += ricambio.quantita
+                    else:
+                        ricambi_automatici[product_id] = {
+                            "product_id": product_id,
+                            "quantita": ricambio.quantita,
+                            "is_added_by_user": False,
+                        }
+
+            # 4. Ricostruisce completamente l'elenco dei ricambi
+            nuovi_ricambi = []
+
+            for valori in ricambi_automatici.values():
+                nuovi_ricambi.append(
+                    Command.create(valori)
+                )
+
+            for valori in ricambi_manuali:
+                nuovi_ricambi.append(
+                    Command.create(valori)
+                )
+
+            record.ricambi_usati_ids = [Command.clear()] + nuovi_ricambi
